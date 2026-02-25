@@ -22,6 +22,8 @@ function PracticePage() {
       company: company.trim(),
       role: role.trim(),
       jdText,
+      baseReadinessScore: analysis.readinessScore,
+      skillConfidenceMap: {},
       ...analysis
     });
 

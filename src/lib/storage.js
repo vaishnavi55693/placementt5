@@ -54,3 +54,17 @@ export function getEntryById(id) {
   const history = readHistoryRaw();
   return history.find((entry) => entry.id === id) || null;
 }
+
+export function updateHistoryEntry(id, updater) {
+  if (!id) return null;
+  const history = readHistoryRaw();
+  const index = history.findIndex((entry) => entry.id === id);
+  if (index === -1) return null;
+
+  const current = history[index];
+  const updated = typeof updater === "function" ? updater(current) : { ...current, ...updater };
+  history[index] = updated;
+  writeHistoryRaw(history);
+  localStorage.setItem(LATEST_ID_KEY, updated.id);
+  return updated;
+}
